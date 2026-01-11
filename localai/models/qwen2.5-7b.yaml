@@ -1,0 +1,35 @@
+# Qwen2.5 7B Model Configuration
+# 中文对话、代码生成专家
+
+name: qwen2.5-7b
+backend: ollama
+parameters:
+  model: qwen2.5:7b
+
+# 模型能力标签
+tags:
+  - code
+  - chinese
+  - chat
+  - reasoning
+
+# 上下文窗口
+context_size: 32768
+
+# 默认生成参数
+defaults:
+  temperature: 0.7
+  max_tokens: 4096
+  top_p: 0.9
+  frequency_penalty: 0.0
+  presence_penalty: 0.0
+
+# 描述
+description: |
+  Qwen2.5 7B - 阿里通义千问新一代模型
+
+  擅长领域：
+  - 中文对话与理解
+  - 代码生成与分析
+  - 技术文档编写
+  - 问题解答

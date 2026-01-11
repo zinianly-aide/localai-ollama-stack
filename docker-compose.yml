@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  # Ollama - 模型执行引擎
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_ORIGINS=*
+    # GPU 支持 (NVIDIA)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    networks:
+      - localai-net
+
+  # LocalAI - OpenAI API 兼容网关
+  localai:
+    image: localai/localai:latest
+    container_name: localai
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./localai/models:/models:ro
+      - ./localai/config/localai.env:/etc/localai.env:ro
+    environment:
+      - MODELS_PATH=/models
+      - DEBUG=true
+      - CORS_ALLOW_ORIGIN=*
+      - LOCALAI_CONFIG=/etc/localai.env
+    env_file:
+      - ./localai/config/localai.env
+    depends_on:
+      - ollama
+    networks:
+      - localai-net
+
+volumes:
+  ollama_data:
+    driver: local
+
+networks:
+  localai-net:
+    driver: bridge

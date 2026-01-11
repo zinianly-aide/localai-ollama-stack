@@ -1,0 +1,137 @@
+# LocalAI + Ollama Stack - Spring Boot 配置示例
+#
+# 将此配置添加到 application.yml 中，即可将 Spring AI 的请求
+# 路由到本地 LocalAI 服务
+
+# =============================================================================
+# 方案 1: Spring AI 自动配置（推荐）
+# =============================================================================
+
+spring:
+  application:
+    name: localai-demo
+
+  ai:
+    openai:
+      # LocalAI API 地址
+      base-url: http://localhost:8080/v1
+      # LocalAI 默认不需要认证，填任意值
+      api-key: not-needed
+      # 可选：指定默认模型
+      chat:
+        options:
+          model: qwen2.5-7b
+          temperature: 0.7
+
+# =============================================================================
+# 方案 2: 自定义 RestTemplate 配置
+# =============================================================================
+
+# localai:
+#   base-url: http://localhost:8080/v1
+#   api-key: not-needed
+#   models:
+#     chinese: qwen2.5-7b
+#     english: llama3.1-8b
+#     reasoning: deepseek-r1-7b
+
+# =============================================================================
+# 完整示例配置
+# =============================================================================
+
+# server:
+#   port: 8081
+#
+# spring:
+#   ai:
+#     openai:
+#       base-url: http://localhost:8080/v1
+#       api-key: not-needed
+#       chat:
+#         enabled: true
+#         options:
+#           # 通用配置
+#           temperature: 0.7
+#           max-tokens: 2000
+#           top-p: 0.9
+#
+# logging:
+#   level:
+#     org.springframework.ai: DEBUG
+
+# =============================================================================
+# Java 配置类示例
+# =============================================================================
+
+# @Configuration
+# public class LocalAIConfig {
+#
+#     @Bean
+#     public OpenAiChatModel openAiChatModel() {
+#         return new OpenAiChatModel(
+#             new OpenAiApi("http://localhost:8080/v1", "not-needed")
+#         );
+#     }
+# }
+
+# =============================================================================
+# 使用示例
+# =============================================================================
+
+# @Service
+# public class ChatService {
+#
+#     private final ChatClient chatClient;
+#
+#     public ChatService(ChatClient.Builder builder) {
+#         this.chatClient = builder.build();
+#     }
+#
+#     public String chat(String message) {
+#         return chatClient.prompt()
+#             .user(message)
+#             .call()
+#             .content();
+#     }
+#
+#     public String chatWithStream(String message) {
+#         return chatClient.prompt()
+#             .user(message)
+#             .stream()
+#             .content();
+#     }
+#
+#     // 指定模型
+#     public String chatWithModel(String message, String model) {
+#         return chatClient.prompt()
+#             .user(message)
+#             .options(OpenAiChatOptions.builder()
+#                 .withModel(model)
+#                 .build())
+#             .call()
+#             .content();
+#     }
+# }
+
+# =============================================================================
+# 依赖配置 (pom.xml)
+# =============================================================================
+
+# <dependencies>
+#     <dependency>
+#         <groupId>org.springframework.ai</groupId>
+#         <artifactId>spring-ai-openai-spring-boot-starter</artifactId>
+#         <version>1.0.0-M4</version>
+#     </dependency>
+# </dependencies>
+#
+# <repositories>
+#     <repository>
+#         <id>spring-milestones</id>
+#         <name>Spring Milestones</name>
+#         <url>https://repo.spring.io/milestone</url>
+#         <snapshots>
+#             <enabled>false</enabled>
+#         </snapshots>
+#     </repository>
+# </repositories>

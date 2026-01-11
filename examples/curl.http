@@ -1,0 +1,153 @@
+### LocalAI + Ollama Stack - cURL Examples
+### 使用 REST Client 插件或命令行测试
+
+@baseUrl = http://localhost:8080/v1
+@apiKey = not-needed
+
+###############################################################################
+# 1. 获取可用模型列表
+###############################################################################
+GET {{baseUrl}}/models
+Authorization: Bearer {{apiKey}}
+
+###############################################################################
+# 2. 简单对话 (Qwen2.5 - 中文)
+###############################################################################
+POST {{baseUrl}}/chat/completions
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "model": "qwen2.5-7b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "你好，请介绍一下你自己。"
+    }
+  ],
+  "max_tokens": 500,
+  "temperature": 0.7
+}
+
+###############################################################################
+# 3. 英文对话 (Llama 3.1)
+###############################################################################
+POST {{baseUrl}}/chat/completions
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "model": "llama3.1-8b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Explain quantum computing in simple terms."
+    }
+  ],
+  "max_tokens": 800
+}
+
+###############################################################################
+# 4. 代码生成 (Qwen2.5)
+###############################################################################
+POST {{baseUrl}}/chat/completions
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "model": "qwen2.5-7b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一个专业的程序员，擅长编写高质量的代码。"
+    },
+    {
+      "role": "user",
+      "content": "用 Python 写一个快速排序算法，并添加详细注释。"
+    }
+  ],
+  "max_tokens": 1000,
+  "temperature": 0.3
+}
+
+###############################################################################
+# 5. 数学推理 (DeepSeek-R1)
+###############################################################################
+POST {{baseUrl}}/chat/completions
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "model": "deepseek-r1-7b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "证明：对于任意正整数 n，1 + 2 + 3 + ... + n = n(n+1)/2"
+    }
+  ],
+  "max_tokens": 2000,
+  "temperature": 0.6
+}
+
+###############################################################################
+# 6. 多轮对话
+###############################################################################
+POST {{baseUrl}}/chat/completions
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "model": "qwen2.5-7b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "什么是 Docker？"
+    },
+    {
+      "role": "assistant",
+      "content": "Docker 是一个开源的容器化平台..."
+    },
+    {
+      "role": "user",
+      "content": "它和虚拟机有什么区别？"
+    }
+  ],
+  "max_tokens": 500
+}
+
+###############################################################################
+# 7. 流式响应 (SSE)
+# 注意：命令行测试流式响应需要添加 -N 参数
+###############################################################################
+POST {{baseUrl}}/chat/completions
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "model": "qwen2.5-7b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "用三句话形容人工智能的发展历程。"
+    }
+  ],
+  "stream": true,
+  "max_tokens": 300
+}
+
+###############################################################################
+# 命令行测试示例
+###############################################################################
+
+# 获取模型列表
+# curl http://localhost:8080/v1/models
+
+# 简单对话
+# curl http://localhost:8080/v1/chat/completions \
+#   -H "Content-Type: application/json" \
+#   -d '{"model":"qwen2.5-7b","messages":[{"role":"user","content":"你好"}]}'
+
+# 流式响应
+# curl -N http://localhost:8080/v1/chat/completions \
+#   -H "Content-Type: application/json" \
+#   -d '{"model":"qwen2.5-7b","messages":[{"role":"user","content":"你好"}],"stream":true}'

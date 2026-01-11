@@ -1,0 +1,35 @@
+# Llama 3.1 8B Model Configuration
+# 英文通用、指令跟随专家
+
+name: llama3.1-8b
+backend: ollama
+parameters:
+  model: llama3.1:8b
+
+# 模型能力标签
+tags:
+  - english
+  - chat
+  - instruction
+  - general
+
+# 上下文窗口
+context_size: 128000
+
+# 默认生成参数
+defaults:
+  temperature: 0.7
+  max_tokens: 4096
+  top_p: 0.9
+  frequency_penalty: 0.0
+  presence_penalty: 0.0
+
+# 描述
+description: |
+  Llama 3.1 8B - Meta 开源模型
+
+  擅长领域：
+  - 英文对话与写作
+  - 指令跟随
+  - 通用问答
+  - 文本摘要

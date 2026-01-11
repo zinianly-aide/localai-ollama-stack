@@ -1,0 +1,37 @@
+# DeepSeek-R1 7B Model Configuration
+# 复杂推理、数学证明专家
+
+name: deepseek-r1-7b
+backend: ollama
+parameters:
+  model: deepseek-r1:7b
+
+# 模型能力标签
+tags:
+  - reasoning
+  - math
+  - logic
+  - analysis
+
+# 上下文窗口
+context_size: 32768
+
+# 默认生成参数
+defaults:
+  temperature: 0.6
+  max_tokens: 8192
+  top_p: 0.95
+  frequency_penalty: 0.0
+  presence_penalty: 0.0
+
+# 描述
+description: |
+  DeepSeek-R1 7B - 深度求索推理模型
+
+  擅长领域：
+  - 复杂逻辑推理
+  - 数学问题求解
+  - 证明题与推导
+  - 逐步分析思考
+
+  特点：长思维链（Chain-of-Thought）
