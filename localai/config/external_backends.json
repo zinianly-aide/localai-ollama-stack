@@ -1,0 +1,8 @@
+{
+  "openai": {
+    "name": "openai",
+    "url": "http://ollama:11434/v1",
+    "api_key": "not-needed",
+    "model_prefix": ""
+  }
+}

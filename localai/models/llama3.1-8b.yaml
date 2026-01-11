@@ -2,9 +2,11 @@
 # 英文通用、指令跟随专家
 
 name: llama3.1-8b
-backend: ollama
+backend: rest
 parameters:
   model: llama3.1:8b
+  baseURL: http://host.docker.internal:11434/v1
+  apiKey: not-needed
 
 # 模型能力标签
 tags:
